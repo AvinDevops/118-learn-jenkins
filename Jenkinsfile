@@ -30,7 +30,7 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Testing..'
-                sh 'sleep 10'
+                // sh 'sleep 10'
             }
         }
         stage('Deploy') {
@@ -50,7 +50,8 @@ pipeline {
 
                 // echo "Password: ${params.PASSWORD}"
                 // echo "Triggered Test Again"
-                sh 'env'
+                // sh 'env'
+                error 'some failure'
             }
         }
     }
