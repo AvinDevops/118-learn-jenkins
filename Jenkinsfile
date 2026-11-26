@@ -17,6 +17,10 @@ pipeline {
 
         password(name: 'PASSWORD', defaultValue: 'SECRET', description: 'Enter a password')
     }
+    environment {
+        DEPLOY_TO = 'Production'
+        GREETING = 'Good Morning'
+    }
     stages {
         stage('Build') {
             steps {
@@ -45,7 +49,8 @@ pipeline {
                 // echo "Choice: ${params.CHOICE}"
 
                 // echo "Password: ${params.PASSWORD}"
-                echo "Triggered Test Again"
+                // echo "Triggered Test Again"
+                sh 'env'
             }
         }
     }
