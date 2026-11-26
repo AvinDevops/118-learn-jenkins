@@ -2,21 +2,24 @@ pipeline {
     agent {
         label 'AGENT-1'
     }
-
+    options {
+        timeout(time: 1, unit: 'SECONDS')
+    }
     stages {
         stage('Build') {
             steps {
-                echo 'Building..'
+                sh 'echo Building..'
             }
         }
         stage('Test') {
             steps {
-                echo 'Testing..'
+                sh 'echo Testing..'
+                sh 'sleep 10'
             }
         }
         stage('Deploy') {
             steps {
-                echo 'Deploying....'
+                sh 'echo Deploying....'
             }
         }
     }
