@@ -54,4 +54,12 @@ pipeline {
             }
         }
     }
+    post {
+        always {
+            echo 'I will always run whether success or failure'
+        }
+        success {
+            echo 'I will run, when it is success'
+        }
+    }
 }
